@@ -1,0 +1,13 @@
+# کلیدها
+.env
+
+# محیط مجازی و کش
+venv312/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# دیتابیس برداری و داده‌های سنگین (دوباره ساخته می‌شوند)
+chroma_db/
+data/raw/
+data/processed/

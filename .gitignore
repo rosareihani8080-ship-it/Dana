@@ -1,0 +1,18 @@
+# keys
+.env
+
+# virtual env and cache
+venv312/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# vector db and raw data (can be rebuilt or downloaded)
+chroma_db/
+data/raw/
+logs/
+
+# big local files
+wheels/
+.vscode/
+.ipynb_checkpoints/
