@@ -23,7 +23,7 @@ client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 col = client.get_collection("dana_wiki")
 
 
-def retrieve(question, k=4):
+def retrieve(question, k=4):  #با روش جست و جو معنایی مربوط ترین چانک رو پیدا کن 
     vec = model.encode("query: " + question, normalize_embeddings=True)
     res = col.query(query_embeddings=[vec.tolist()], n_results=k)
     chunks = []
@@ -31,7 +31,7 @@ def retrieve(question, k=4):
         chunks.append({"title": meta["title"], "text": text})
     return chunks
 
-def retrieve_hybrid(question, k=4, pool=20, rrf_k=60):
+def retrieve_hybrid(question, k=4, pool=20, rrf_k=60): #جست و جو ترکیبی 
     vec = model.encode("query: " + question, normalize_embeddings=True)
     res = col.query(query_embeddings=[vec.tolist()], n_results=pool)
     sem = [
@@ -43,7 +43,7 @@ def retrieve_hybrid(question, k=4, pool=20, rrf_k=60):
     scores, items = {}, {}
     for ranking in (sem, lex):
         for rank, c in enumerate(ranking, start=1):
-            scores[c["id"]] = scores.get(c["id"], 0) + 1 / (rrf_k + rank)
+            scores[c["id"]] = scores.get(c["id"], 0) + 1 / (rrf_k + rank) #rff
             items[c["id"]] = {"id": c["id"], "title": c["title"], "text": c["text"]}
     best = sorted(scores, key=scores.get, reverse=True)[:k]
     return [items[i] for i in best]

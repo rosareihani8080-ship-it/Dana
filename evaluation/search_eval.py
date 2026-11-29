@@ -6,7 +6,7 @@ from dana.rag import retrieve_hybrid
 from dana.config import CHROMA_DIR, EVAL_PATH, RESULTS_DIR
 from sentence_transformers import SentenceTransformer
 
-e5 = SentenceTransformer("intfloat/multilingual-e5-small")
+e5 = SentenceTransformer("intfloat/multilingual-e5-small")  #دریافت متن و تبدیل ان به بردار عددی
 client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 COLLECTION = sys.argv[1] if len(sys.argv) > 1 else "dana_wiki"
 MODE = sys.argv[2] if len(sys.argv) > 2 else "semantic"
@@ -16,12 +16,12 @@ def search(question, k=5):
     if MODE == "hybrid":
         chunks = retrieve_hybrid(question, k)
         return {
-            "metadatas": [[{"title": c["title"]} for c in chunks]],
-            "documents": [[c["text"] for c in chunks]],
+            "metadatas": [[{"title": c["title"]} for c in chunks]], #دیکشنری تایتل 
+            "documents": [[c["text"] for c in chunks]], #دیکشنری متن چانک
         }
     vec = e5.encode(["query: " + question], normalize_embeddings=True)
-    
     return collection.query(query_embeddings=vec.tolist(), n_results=k)
+
 
 with open(EVAL_PATH, "r", encoding="utf-8") as f:
     sample = json.load(f)
@@ -34,7 +34,7 @@ def norm(t):
 
 
 def find_rank(item, k=10):
-    res = search(item["question"], k)
+    res = search(item["question"], k) # ده نتیجه اول ایتم را در RES ذخیره میکنیم 
     titles = [norm(m["title"]) for m in res["metadatas"][0]]
     target = norm(item["title"])
     if target in titles:

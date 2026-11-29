@@ -1,18 +1,39 @@
+
 # keys
 .env
 
-# virtual env and cache
+# virtual environment and cache
 venv312/
 __pycache__/
 *.pyc
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# vector db and raw data (can be rebuilt or downloaded)
+# vector database and raw data
 chroma_db/
 data/raw/
+data/eval/
 logs/
 
-# big local files
+# generated evaluation results
+evaluation/results/
+
+# large local files
 wheels/
 .vscode/
+
+# notebooks
 .ipynb_checkpoints/
+
+# docker files (not ready for publication)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# backups
+*.bak
+
+# local debug helpers
+scripts/dev/
